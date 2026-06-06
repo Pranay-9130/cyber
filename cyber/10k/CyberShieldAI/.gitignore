@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.env
+dist/
+
+# ML data (download from Kaggle — see ml_model/data/README.md)
+ml_model/data/*.csv
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

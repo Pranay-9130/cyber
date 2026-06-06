@@ -1,0 +1,27 @@
+Flask==3.0.3
+Flask-JWT-Extended==4.6.0
+Flask-CORS==4.0.1
+Flask-SQLAlchemy==3.1.1
+Flask-Limiter==3.8.0
+PyMySQL==1.1.1
+cryptography==43.0.1
+bcrypt==4.2.0
+python-dotenv==1.0.1
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==2.1.2
+joblib==1.4.2
+reportlab==4.2.5
+email-validator==2.2.0
+gunicorn==23.0.0
+
+# BERT and Transformers for Email/Message Phishing Detection
+torch==2.1.2
+transformers==4.35.2
+tokenizers==0.15.1
+safetensors==0.4.2
+
+# FastAPI (Optional: for modern async API endpoints)
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.3
