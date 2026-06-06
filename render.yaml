@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: cybershield-ai-backend
+    env: python
+    plan: free
+    region: oregon
+    rootDir: cyber/10k/CyberShieldAI
+    buildCommand: cd backend && pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: cd backend && gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///instance/cybershield.db
+      - key: FLASK_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+
+  - type: web
+    name: cybershield-ai-frontend
+    env: static
+    plan: free
+    region: oregon
+    rootDir: cyber/10k/CyberShieldAI
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://cybershield-ai-backend.onrender.com/api
